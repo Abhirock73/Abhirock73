@@ -18,6 +18,15 @@
 
 </div>
 
+<p align="center">
+  <a href="#-about-me">About</a> ·
+  <a href="#-featured-projects">Projects</a> ·
+  <a href="#-how-they-work">Architecture</a> ·
+  <a href="#️-tech-stack">Stack</a> ·
+  <a href="#-competitive-programming">CP</a> ·
+  <a href="#-lets-connect">Contact</a>
+</p>
+
 ---
 
 ## 👨‍💻 About Me
@@ -32,24 +41,12 @@
 
 ---
 
-## 🛠️ Tech Stack
-
-<div align="center">
-
-| | |
-|:--|:--|
-| **Languages** | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=mysql&logoColor=white) |
-| **Frontend** | ![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black) ![Redux](https://img.shields.io/badge/Redux_Toolkit-764ABC?style=flat-square&logo=redux&logoColor=white) ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) |
-| **Backend** | ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white) ![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?style=flat-square&logo=socketdotio&logoColor=white) ![JWT](https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white) |
-| **Databases** | ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) ![Qdrant](https://img.shields.io/badge/Qdrant-DC244C?style=flat-square&logo=qdrant&logoColor=white) |
-| **AI / ML** | ![Gemini](https://img.shields.io/badge/Gemini_API-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white) ![Keras](https://img.shields.io/badge/Keras-D00000?style=flat-square&logo=keras&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white) ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white) ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white) |
-| **Tools** | ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Postman](https://img.shields.io/badge/Postman-FF6C37?style=flat-square&logo=postman&logoColor=white) ![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white) |
-
-</div>
-
----
-
 ## 📌 Featured Projects
+
+<h3 align="center">🤖 Currently building: <a href="https://github.com/Abhirock73/opsagent">OpsAgent</a></h3>
+
+<p align="center">A MERN + Gemini agent that takes a vague business request, asks for missing details, investigates bugs, writes regression-tested fixes and waits for human approval. Runs on a sandbox app.<br/>
+<a href="https://opsagent-d6sg.onrender.com">🔗 Live Demo</a> · <a href="https://github.com/Abhirock73/opsagent">💻 Code</a></p>
 
 <table>
   <tr>
@@ -84,6 +81,71 @@
 
 ---
 
+## 🔍 How they work
+
+<i>Click a project to open its flow.</i>
+
+<details>
+<summary><b>🎓 CampusGPT: retrieval pipeline</b></summary>
+
+```mermaid
+flowchart LR
+  Q[Question] --> R{Intent router}
+  R --> V[(Qdrant vector search)]
+  R --> K[(MongoDB keyword search)]
+  V --> F[Reciprocal Rank Fusion]
+  K --> F
+  F --> G[Gemini re-rank]
+  G --> S[Streamed answer over SSE]
+```
+</details>
+
+<details>
+<summary><b>🔐 InstaClone Pro: encrypted chat</b></summary>
+
+```mermaid
+sequenceDiagram
+  participant A as Sender
+  participant S as Server (Socket.IO)
+  participant B as Receiver
+  Note over A,B: Private keys stay in each browser (IndexedDB)
+  A->>A: Encrypt with RSA-AES hybrid
+  A->>S: Ciphertext
+  S->>B: Ciphertext
+  B->>B: Decrypt with private key
+```
+</details>
+
+<details>
+<summary><b>🤖 OpsAgent: request to closure</b></summary>
+
+```mermaid
+flowchart LR
+  U[Request] --> C[Ask and classify]
+  C -->|bug| I[Investigate] --> T[Fix + regression test] --> H{Engineer approves} --> D[Human deploys] --> V[Reporter verifies]
+  C -->|new feature| P[PRD] --> M{PM approves} --> K[Tickets]
+```
+</details>
+
+---
+
+## 🛠️ Tech Stack
+
+<div align="center">
+
+| | |
+|:--|:--|
+| **Languages** | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=mysql&logoColor=white) |
+| **Frontend** | ![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black) ![Redux](https://img.shields.io/badge/Redux_Toolkit-764ABC?style=flat-square&logo=redux&logoColor=white) ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) |
+| **Backend** | ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white) ![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?style=flat-square&logo=socketdotio&logoColor=white) ![JWT](https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white) |
+| **Databases** | ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) ![Qdrant](https://img.shields.io/badge/Qdrant-DC244C?style=flat-square&logo=qdrant&logoColor=white) |
+| **AI / ML** | ![Gemini](https://img.shields.io/badge/Gemini_API-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white) ![Keras](https://img.shields.io/badge/Keras-D00000?style=flat-square&logo=keras&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white) ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white) ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white) |
+| **Tools** | ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Postman](https://img.shields.io/badge/Postman-FF6C37?style=flat-square&logo=postman&logoColor=white) ![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white) |
+
+</div>
+
+---
+
 ## 📊 GitHub Stats
 
 <div align="center">
@@ -93,6 +155,11 @@
 <br/><br/>
 
 <img src="https://raw.githubusercontent.com/Abhirock73/Abhirock73/main/profile-summary-card-output/solarized_dark/0-profile-details.svg" alt="Profile details" width="48%" />
+
+<details>
+<summary><b>📈 More stats</b></summary>
+<br/>
+
 <img src="https://raw.githubusercontent.com/Abhirock73/Abhirock73/main/profile-summary-card-output/solarized_dark/3-stats.svg" alt="GitHub stats" width="48%" />
 
 <img src="https://raw.githubusercontent.com/Abhirock73/Abhirock73/main/profile-summary-card-output/solarized_dark/1-repos-per-language.svg" alt="Repos per language" width="48%" />
@@ -100,6 +167,19 @@
 
 <img src="https://raw.githubusercontent.com/Abhirock73/Abhirock73/main/profile-summary-card-output/solarized_dark/4-productive-time.svg" alt="Productive time" width="70%" />
 
+</details>
+
+</div>
+
+---
+
+## 🐍 Contribution Snake
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Abhirock73/Abhirock73/output/snake-dark.svg" />
+  <img src="https://raw.githubusercontent.com/Abhirock73/Abhirock73/output/snake.svg" alt="Contribution snake" width="100%" />
+</picture>
 </div>
 
 ---
